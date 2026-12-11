@@ -163,7 +163,7 @@ window.__ai_chat_last   // 最后一轮
 ### 坑 4：typed 事件被当成节点，后续 patch 打错对象
 
 **现象**：解析到中段时正文串位，节点属性互相污染。
-**原因**：`input_message` / `message_marker` / `server_ste_metadata` 也是 `data:` 行，但没有 `v` 字段，属于事件而非节点。
+**原因**：`input_message` / `message_marker` / `server_ste_metadata` 同样走 `data:` 行，但没有 `v` 字段，属于 typed 事件。
 **修法**：先判 `type && !o && v === undefined && p === undefined`，分流成 typed 事件，再进 delta 状态机。
 
 ### 坑 5：正文里混着看不见的私有标记
